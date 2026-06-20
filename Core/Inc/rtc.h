@@ -1,0 +1,1 @@
+#define DS3231_ADDR 0x68
