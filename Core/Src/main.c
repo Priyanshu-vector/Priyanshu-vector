@@ -23,7 +23,9 @@
 #include "spi.h"
 #include "gpio.h"
 #include "string.h"
-#include <stdint.h>
+#include "stdint.h"
+#include "stdio.h"
+#include "rtc.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -141,13 +143,13 @@ int main(void)
 
  	   rtc_read_step = 0;
 
- 	 HAL_I2C_Master_Seq_Transmit_IT(hi2c, DS3231_ADDR << 1, rtc_tx_buf, 4, I2C_FIRST_AND_LAST_FRAME);
+ 	 HAL_I2C_Master_Seq_Transmit_IT(hi2c1, DS3231_ADDR << 1, rtc_tx_buf, 4, I2C_FIRST_AND_LAST_FRAME);
 }
 
 
- HAL_I2C_Master_Seq_Receive_IT(hi2c, DS3231_ADDR<<1 , pData, Size, XferOptions);
+// HAL_I2C_Master_Seq_Receive_IT(hi2c, DS3231_ADDR<<1 , pData, Size, XferOptions);
 
- HAL_SPI_Transmit(&hspi2, &data, 1, 100);
+ //HAL_SPI_Transmit(&hspi2, &data, 1, 100);
 
   /* USER CODE END Init */
 

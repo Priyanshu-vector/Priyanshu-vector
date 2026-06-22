@@ -1,3 +1,4 @@
+"./Core/Src/BdcToDec.o"
 "./Core/Src/decToBcd.o"
 "./Core/Src/gpio.o"
 "./Core/Src/gps.o"
