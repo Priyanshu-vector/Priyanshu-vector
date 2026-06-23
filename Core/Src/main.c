@@ -22,13 +22,14 @@
 #include "usart.h"
 #include "spi.h"
 #include "gpio.h"
-#include "string.h"
-#include "stdint.h"
-#include "stdio.h"
-#include "rtc.h"
+
+
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+
+#include "rtc.h"
+#include "gps.h"
 
 /* USER CODE END Includes */
 
@@ -62,6 +63,9 @@ uint8_t rtc_sec;
 uint8_t rtc_min;
 uint8_t rtc_hr;
 
+
+extern GPS_TimeDate_t gps_data;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -80,7 +84,7 @@ void HAL_I2C_MasterTxCpltCallback(I2C_HandleTypeDef *hi2c)
 	        if(rtc_read_step == 0)
 	        {
 	            rtc_read_step = 1;
-	            HAL_I2C_Master_Seq_Transmit_IT(hi2c, DS3231_ADDR << 1, &rtc_reg, 1, I2C_FIRST_AND_LAST_FRAME);
+	            HAL_I2C_Master_Seq_Transmit_IT(&hi2c, DS3231_ADDR << 1, &rtc_reg, 1, I2C_FIRST_AND_LAST_FRAME);
 	        }
 	        else if(rtc_read_step == 1)
 	        {
@@ -125,11 +129,11 @@ int main(void)
 
   /* USER CODE BEGIN Init */
 
-  int *gps_data_buff, field[22];
+  char *gps_data_buff, field[22];
 
   gps_data_buff = field;
 
- HAL_UART_Receive_IT(huart2, gps_data_buff, sizeof(field));
+ HAL_UART_Receive_IT(&huart1, gps_data_buff, sizeof(field));
 
 
  if(strncmp(gps_data_buff,"$GPRMC",6)==0)
@@ -143,7 +147,7 @@ int main(void)
 
  	   rtc_read_step = 0;
 
- 	 HAL_I2C_Master_Seq_Transmit_IT(hi2c1, DS3231_ADDR << 1, rtc_tx_buf, 4, I2C_FIRST_AND_LAST_FRAME);
+ 	 HAL_I2C_Master_Seq_Transmit_IT(&hi2c1, DS3231_ADDR << 1, rtc_tx_buf, 4, I2C_FIRST_AND_LAST_FRAME);
 }
 
 
@@ -165,6 +169,7 @@ int main(void)
   MX_LPUART1_UART_Init();
   MX_I2C1_Init();
   MX_SPI2_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */

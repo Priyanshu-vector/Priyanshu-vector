@@ -17,7 +17,7 @@ typedef struct
     uint8_t valid;
 }GPS_TimeDate_t;
 
-GPS_TimeDate_t gps_data;
+extern GPS_TimeDate_t gps_data;
 
 void Parse_GPRMC(char *gps_sentence);
 uint8_t DecToBCD(uint8_t val);

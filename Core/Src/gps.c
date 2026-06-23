@@ -1,5 +1,10 @@
 #include"gps.h"
 
+
+
+GPS_TimeDate_t gps_data;
+
+
 void Parse_GPRMC(char *gps_sentence)
 {
     char *token;
