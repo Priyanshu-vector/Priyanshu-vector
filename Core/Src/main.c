@@ -23,8 +23,6 @@
 #include "spi.h"
 #include "gpio.h"
 
-
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -120,6 +118,8 @@ int main(void)
 {
   /* USER CODE BEGIN 1 */
 
+    uint8_t ret;
+
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -129,14 +129,12 @@ int main(void)
 
   /* USER CODE BEGIN Init */
 
-  char *gps_data_buff, field[22];
+  char gps_data_buff[100];
 
-  gps_data_buff = field;
-
- HAL_UART_Receive_IT(&huart1, gps_data_buff, sizeof(field));
+ HAL_UART_Receive_IT(&huart1, (uint8_t *)gps_data_buff, sizeof(gps_data_buff));
 
 
- if(strncmp(gps_data_buff,"$GPRMC",6)==0)
+ if(strncmp(gps_data_buff,"GNRMC",6)==0)
 {
  	 Parse_GPRMC(gps_data_buff);
 
@@ -176,13 +174,23 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
-    /* USER CODE END WHILE */
 
-    /* USER CODE BEGIN 3 */
+  ret = HAL_I2C_IsDeviceReady(&hi2c1, DS3231_ADDR << 1, 3, 100);
+
+
+  if(ret != HAL_OK)
+  {
+
+       while (1)
+       {
+        /* USER CODE END WHILE */
+
+    	   //RTC not detected stop here.
+
+        /* USER CODE BEGIN 3 */
+       }
   }
-  /* USER CODE END 3 */
+    /* USER CODE END 3 */
 }
 
 /**

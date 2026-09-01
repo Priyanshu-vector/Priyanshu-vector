@@ -1,0 +1,35 @@
+12:54:41 **** Incremental Build of configuration Debug for project GPS_based_clk ****
+make -j4 all 
+arm-none-eabi-size   GPS_based_clk.elf 
+   text	   data	    bss	    dec	    hex	filename
+  30788	    112	   2440	  33340	   823c	GPS_based_clk.elf
+Finished building: default.size.stdout
+ 
+12:55:14 **** Incremental Build of configuration Debug for project GPS_based_clk ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/display.c" -mcpu=cortex-m0plus -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32G070xx -c -I../Core/Inc -I../Drivers/STM32G0xx_HAL_Driver/Inc -I../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32G0xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/display.d" -MT"Core/Src/display.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/display.o"
+arm-none-eabi-gcc -o "GPS_based_clk.elf" @"objects.list"   -mcpu=cortex-m0plus -T"C:\Users\PRIYANSHU\STM32CubeIDE\workspace_1.13.2\GPS_clock\GPS_based_clk\STM32G070RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="GPS_based_clk.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: GPS_based_clk.elf
+ 
+arm-none-eabi-size   GPS_based_clk.elf 
+arm-none-eabi-objdump -h -S  GPS_based_clk.elf  > "GPS_based_clk.list"
+   text	   data	    bss	    dec	    hex	filename
+  30788	    112	   2440	  33340	   823c	GPS_based_clk.elf
+Finished building: default.size.stdout
+ 
+Finished building: GPS_based_clk.list
+ 
+12:56:56 **** Incremental Build of configuration Debug for project GPS_based_clk ****
+make -j4 all 
+arm-none-eabi-size   GPS_based_clk.elf 
+   text	   data	    bss	    dec	    hex	filename
+  30788	    112	   2440	  33340	   823c	GPS_based_clk.elf
+Finished building: default.size.stdout
+ 
+12:59:00 **** Incremental Build of configuration Debug for project GPS_based_clk ****
+make -j4 all 
+arm-none-eabi-size   GPS_based_clk.elf 
+   text	   data	    bss	    dec	    hex	filename
+  30788	    112	   2440	  33340	   823c	GPS_based_clk.elf
+Finished building: default.size.stdout
+ 

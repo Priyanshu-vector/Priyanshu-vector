@@ -1,0 +1,2 @@
+../Core/Src/app_time_sync.c:22:6:send_FF	8	static
+../Core/Src/app_time_sync.c:29:6:APP_TimeSync_Task	152	static

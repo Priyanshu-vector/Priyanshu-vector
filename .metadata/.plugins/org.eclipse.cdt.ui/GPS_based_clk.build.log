@@ -1,0 +1,10 @@
+12:59:00 **** Incremental Build of configuration Debug for project GPS_based_clk ****
+make -j4 all 
+arm-none-eabi-size   GPS_based_clk.elf 
+   text	   data	    bss	    dec	    hex	filename
+  30788	    112	   2440	  33340	   823c	GPS_based_clk.elf
+Finished building: default.size.stdout
+ 
+
+12:59:01 Build Finished. 0 errors, 0 warnings. (took 967ms)
+

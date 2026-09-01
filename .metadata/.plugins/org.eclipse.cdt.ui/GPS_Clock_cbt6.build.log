@@ -1,0 +1,10 @@
+12:51:07 **** Incremental Build of configuration Debug for project GPS_Clock_cbt6 ****
+make -j4 all 
+arm-none-eabi-size   GPS_Clock_cbt6.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4204	     20	   1572	   5796	   16a4	GPS_Clock_cbt6.elf
+Finished building: default.size.stdout
+ 
+
+12:51:08 Build Finished. 0 errors, 0 warnings. (took 669ms)
+

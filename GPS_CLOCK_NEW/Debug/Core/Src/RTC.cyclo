@@ -1,0 +1,5 @@
+../Core/Src/RTC.c:4:16:DecToBCD	1
+../Core/Src/RTC.c:9:16:BCDToDec	1
+../Core/Src/RTC.c:14:6:RTC_Init	1
+../Core/Src/RTC.c:19:6:RTC_SetTime	1
+../Core/Src/RTC.c:40:6:RTC_GetTime	1

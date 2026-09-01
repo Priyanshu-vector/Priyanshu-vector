@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;GPS_based_clk/Core/Src/BdcToDec.c&apos; to &apos;BcdToDec.c&apos;" description="Rename resource &apos;BdcToDec.c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Src/BdcToDec.c" name="BcdToDec.c" stamp="1783763528706" updateReferences="true"/>
+</session>

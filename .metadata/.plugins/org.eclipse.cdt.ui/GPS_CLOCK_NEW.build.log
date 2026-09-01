@@ -1,0 +1,25 @@
+15:54:02 **** Incremental Build of configuration Debug for project GPS_CLOCK_NEW ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/GPS_parser.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/GPS_parser.d" -MT"Core/Src/GPS_parser.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/GPS_parser.o"
+arm-none-eabi-gcc "../Core/Src/RTC.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/RTC.d" -MT"Core/Src/RTC.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/RTC.o"
+arm-none-eabi-gcc "../Core/Src/app_time_sync.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_time_sync.d" -MT"Core/Src/app_time_sync.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/app_time_sync.o"
+arm-none-eabi-gcc "../Core/Src/display.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/display.d" -MT"Core/Src/display.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/display.o"
+arm-none-eabi-gcc "../Core/Src/gpio.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/gpio.d" -MT"Core/Src/gpio.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/gpio.o"
+In file included from ../Core/Src/app_time_sync.c:12:
+../Core/Inc/rtc.h:20:17: warning: 'RTC_CURR_CENTURY' defined but not used [-Wunused-variable]
+   20 | static uint16_t RTC_CURR_CENTURY= 2000;
+      |                 ^~~~~~~~~~~~~~~~
+../Core/Src/display.c: In function 'TB62706_Send48Bits':
+../Core/Src/display.c:11:23: error: 'LE_PIN_GPIO_Port' undeclared (first use in this function)
+   11 |     HAL_GPIO_WritePin(LE_PIN_GPIO_Port, LE_PIN_Pin, GPIO_PIN_RESET);
+      |                       ^~~~~~~~~~~~~~~~
+../Core/Src/display.c:11:23: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/display.c:11:41: error: 'LE_PIN_Pin' undeclared (first use in this function)
+   11 |     HAL_GPIO_WritePin(LE_PIN_GPIO_Port, LE_PIN_Pin, GPIO_PIN_RESET);
+      |                                         ^~~~~~~~~~
+make: *** [Core/Src/subdir.mk:58: Core/Src/display.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j4 all" terminated with exit code 2. Build might be incomplete.
+
+15:54:05 Build Failed. 4 errors, 1 warnings. (took 2s.532ms)
+
